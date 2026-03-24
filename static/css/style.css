@@ -167,6 +167,43 @@ a:hover { color: var(--blue-hover); }
 }
 .venue-badge i { font-size: 0.75rem; }
 
+/* ─── Oral Stats Bar (hero) ──────────────────────────────────── */
+.oral-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.65);
+}
+.oral-stat-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.oral-stat-item strong { color: rgba(255,255,255,0.95); }
+.oral-stat-highlight {
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.9);
+  padding: 4px 12px;
+  border-radius: 99px;
+  border: 1px solid rgba(255,255,255,0.2);
+  font-weight: 600;
+  gap: 6px;
+}
+.oral-stat-highlight strong { color: #fbbf24; }
+.oral-stat-sep {
+  color: rgba(255,255,255,0.25);
+  font-size: 0.85em;
+  line-height: 1;
+}
+@media (max-width: 640px) {
+  .oral-stat-sep { display: none; }
+  .oral-stats-bar { flex-direction: column; gap: 0.4rem; }
+}
+
 .paper-title {
   font-size: clamp(1.6rem, 4vw, 2.8rem);
   font-weight: 800;
@@ -942,6 +979,8 @@ a:hover { color: var(--blue-hover); }
 }
 .clustrmap-container {
   margin: 0 auto;
+  max-width: 600px;
+  width: 100%;
   border-radius: var(--radius-sm);
   overflow: hidden;
 }
