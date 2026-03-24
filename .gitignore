@@ -2,8 +2,8 @@
 Efficient_Hallucination_Detection__Adaptive_Bayesian_Estimation_of_Semantic_Entropy_with_Guided_Semantic_Exploration/
 
 # Original source image folders (already copied to static/)
-bio/
-figs/
+/bio/
+/figs/
 
 # Claude Code internal
 .claude/

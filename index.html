@@ -94,14 +94,13 @@
     </div>
 
     <h1 class="paper-title anim-in" style="animation-delay: 0.2s">
-      Efficient Hallucination Detection:<br>
-      Adaptive Bayesian Estimation of Semantic Entropy<br>
-      with Guided Semantic Exploration
+      Efficient Hallucination Detection: Adaptive Bayesian Estimation<br>
+      of Semantic Entropy with Guided Semantic Exploration
     </h1>
 
     <p class="author-list anim-in" style="animation-delay: 0.3s">
-      <a href="#">Qiyao Sun</a><sup class="author-equal">*1</sup>,&nbsp;
-      <a href="#">Xingming Li</a><sup class="author-equal">*1</sup>,&nbsp;
+      <a href="#">Qiyao Sun</a><sup>1</sup>,&nbsp;
+      <a href="#">Xingming Li</a><sup>1</sup>,&nbsp;
       <a href="#">Xixiang He</a><sup>1</sup>,&nbsp;
       <a href="#">Ao Cheng</a><sup>1</sup>,&nbsp;
       <a href="#">Xuanyu Ji</a><sup>1</sup>,&nbsp;
@@ -110,7 +109,7 @@
       <a href="#">Qingyong Hu</a><sup class="author-corr">†2</sup>
     </p>
     <p class="author-note anim-in" style="animation-delay: 0.35s">
-      <sup>*</sup> Equal contribution &nbsp;|&nbsp; <sup>†</sup> Corresponding author
+      <sup>†</sup> Corresponding author
     </p>
 
     <div class="affil-list anim-in" style="animation-delay: 0.4s">
@@ -146,29 +145,10 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════
-     TEASER
-═══════════════════════════════════════════════════════════ -->
-<section id="teaser">
-  <div class="inner">
-    <div class="teaser-img-wrap fade-target">
-      <img src="static/images/figs/teaser.png"
-           alt="Teaser: comparison of fixed sampling vs. adaptive Bayesian approach" />
-    </div>
-    <p class="teaser-caption fade-target">
-      <strong>Figure 1.</strong>
-      Comparison of fixed sampling <em>(a)</em> versus our adaptive Bayesian approach <em>(b)</em>.
-      Fixed sampling wastes computational resources on simple queries while failing to discover
-      semantic diversity in complex cases. Our method dynamically adjusts sampling based on
-      variance thresholds, enabling efficient and accurate hallucination detection.
-    </p>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
      ABSTRACT
 ═══════════════════════════════════════════════════════════ -->
 <section id="abstract" class="page-section">
-  <div class="inner-narrow">
+  <div class="inner">
     <div class="section-header">
       <h2 class="section-title">Abstract</h2>
     </div>
@@ -198,25 +178,52 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════
+     TEASER
+═══════════════════════════════════════════════════════════ -->
+<section id="teaser">
+  <div class="inner">
+    <div class="teaser-img-wrap fade-target">
+      <img src="static/images/figs/teaser.png"
+           alt="Teaser: comparison of fixed sampling vs. adaptive Bayesian approach" />
+    </div>
+    <p class="teaser-caption fade-target">
+      <strong>Figure 1.</strong>
+      Comparison of fixed sampling <em>(a)</em> versus our adaptive Bayesian approach <em>(b)</em>.
+      Fixed sampling wastes computational resources on simple queries while failing to discover
+      semantic diversity in complex cases. Our method dynamically adjusts sampling based on
+      variance thresholds, enabling efficient and accurate hallucination detection.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
      STATS BAR
 ═══════════════════════════════════════════════════════════ -->
 <section id="stats">
+  <div class="stats-header">
+    <h2 class="stats-section-title">Algorithm Highlights</h2>
+    <p class="stats-section-sub">Key results on hallucination detection benchmarks</p>
+  </div>
   <div class="stats-grid">
     <div class="stat-item fade-target">
       <div class="stat-number" data-target="50"><span>~</span>0<span>%</span></div>
-      <div class="stat-label">Fewer Samples Required</div>
+      <div class="stat-label">Fewer LLM Queries</div>
+      <div class="stat-desc">Low-budget hallucination detection with same accuracy</div>
     </div>
     <div class="stat-item fade-target">
       <div class="stat-number" data-decimal="12.6">0<span>%</span></div>
-      <div class="stat-label">AUROC Improvement</div>
+      <div class="stat-label">AUROC Gain (N=2)</div>
+      <div class="stat-desc">Average improvement over strongest baseline</div>
     </div>
     <div class="stat-item fade-target">
       <div class="stat-number">23<span>/24</span></div>
-      <div class="stat-label">Settings Beat All Baselines</div>
+      <div class="stat-label">State-of-the-Art</div>
+      <div class="stat-desc">Best AUROC across all model × dataset settings</div>
     </div>
     <div class="stat-item fade-target">
       <div class="stat-number">4</div>
-      <div class="stat-label">QA Benchmarks Evaluated</div>
+      <div class="stat-label">QA Benchmarks</div>
+      <div class="stat-desc">CoQA · TriviaQA · TruthfulQA · SimpleQA</div>
     </div>
   </div>
 </section>
@@ -234,7 +241,9 @@
     </div>
 
     <!-- Pipeline Diagram -->
-    <div class="pipeline fade-target">
+    <div class="pipeline-card fade-target">
+      <div class="pipeline-card-label">Adaptive Sampling Loop</div>
+      <div class="pipeline">
       <div class="pipeline-step">
         <div class="step-icon"><i class="fas fa-question-circle"></i></div>
         <div class="step-label">Input Query</div>
@@ -275,7 +284,8 @@
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </div><!-- end pipeline-card -->
 
     <!-- Contributions -->
     <div class="contributions-grid">
@@ -358,7 +368,6 @@
       <table class="results-table" id="results-table">
         <thead>
           <tr>
-            <th>Model</th>
             <th>Dataset</th>
             <th>P(True)</th>
             <th>SAR</th>
@@ -393,55 +402,49 @@
       <div class="author-card fade-target">
         <img class="author-photo" src="static/images/bio/Qiyao Sun.png" alt="Qiyao Sun" />
         <div class="author-name">Qiyao Sun</div>
-        <div class="author-affil">NUDT</div>
-        <div class="author-tags">
-          <span class="tag-equal">Equal Contribution</span>
-        </div>
+        <div class="author-affil">National University of Defense Technology</div>
       </div>
 
       <div class="author-card fade-target">
         <img class="author-photo" src="static/images/bio/Xingming Li.jpg" alt="Xingming Li" />
         <div class="author-name">Xingming Li</div>
-        <div class="author-affil">NUDT</div>
-        <div class="author-tags">
-          <span class="tag-equal">Equal Contribution</span>
-        </div>
+        <div class="author-affil">National University of Defense Technology</div>
       </div>
 
       <div class="author-card fade-target">
         <img class="author-photo" src="static/images/bio/Xixiang He.jpg" alt="Xixiang He" />
         <div class="author-name">Xixiang He</div>
-        <div class="author-affil">NUDT</div>
+        <div class="author-affil">National University of Defense Technology</div>
       </div>
 
       <div class="author-card fade-target">
         <img class="author-photo" src="static/images/bio/Ao Cheng.jpg" alt="Ao Cheng" />
         <div class="author-name">Ao Cheng</div>
-        <div class="author-affil">NUDT</div>
+        <div class="author-affil">National University of Defense Technology</div>
       </div>
 
       <div class="author-card fade-target">
         <img class="author-photo" src="static/images/bio/xuanyu Ji.jpg" alt="Xuanyu Ji" />
         <div class="author-name">Xuanyu Ji</div>
-        <div class="author-affil">NUDT</div>
+        <div class="author-affil">National University of Defense Technology</div>
       </div>
 
       <div class="author-card fade-target">
         <div class="author-photo-placeholder"><i class="fas fa-user"></i></div>
         <div class="author-name">Hailun Lu</div>
-        <div class="author-affil">Intelligent Game &amp; Decision Lab</div>
+        <div class="author-affil">Intelligent Game and Decision Lab, Beijing</div>
       </div>
 
       <div class="author-card fade-target">
         <img class="author-photo" src="static/images/bio/runke huang.png" alt="Runke Huang" />
         <div class="author-name">Runke Huang</div>
-        <div class="author-affil">CUHK Shenzhen</div>
+        <div class="author-affil">The Chinese University of Hong Kong, Shenzhen</div>
       </div>
 
       <div class="author-card fade-target">
         <img class="author-photo" src="static/images/bio/Qingyong Hu.jpg" alt="Qingyong Hu" />
         <div class="author-name">Qingyong Hu</div>
-        <div class="author-affil">Intelligent Game &amp; Decision Lab</div>
+        <div class="author-affil">Intelligent Game and Decision Lab, Beijing</div>
         <div class="author-tags">
           <span class="tag-corr">Corresponding</span>
         </div>
@@ -540,27 +543,57 @@
 <!-- ═══════════════════════════════════════════════════════════
      CONTACT
 ═══════════════════════════════════════════════════════════ -->
-<section id="contact" class="page-section">
-  <div class="inner-narrow">
+<section id="contact" class="page-section alt-bg">
+  <div class="inner" style="max-width:860px;">
     <div class="section-header">
-      <h2 class="section-title">Contact</h2>
-    </div>
-    <div class="contact-box fade-target">
-      <p>
-        For questions about the paper, code, or dataset, feel free to reach out.
-        We welcome collaboration and feedback.
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-subtitle">
+        For questions about the paper, method, or potential collaborations, please contact the corresponding author.
       </p>
-      <a href="mailto:huqingyong15@outlook.com" class="contact-email">
-        <i class="fas fa-envelope"></i>
-        huqingyong15@outlook.com
-      </a>
-      <p style="margin-top:1.5rem; font-size:0.85rem; color:var(--text-muted);">
-        Primary contact: Qingyong Hu (corresponding author)<br>
-        For code/implementation questions: {sunqiyao18, lixingming}@nudt.edu.cn
+    </div>
+    <div class="contact-card fade-target">
+      <div class="contact-person">
+        <div class="contact-avatar">
+          <img src="static/images/bio/Qingyong Hu.jpg" alt="Qingyong Hu" />
+        </div>
+        <div class="contact-details">
+          <p class="contact-name">Qingyong Hu</p>
+          <p class="contact-role">Corresponding Author &nbsp;·&nbsp; Intelligent Game and Decision Lab, Beijing</p>
+          <a href="mailto:huqingyong15@outlook.com" class="contact-email-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            huqingyong15@outlook.com
+          </a>
+        </div>
+      </div>
+      <p class="contact-note">
+        We welcome questions about the <strong>adaptive Bayesian sampling framework</strong>,
+        the <strong>guided semantic exploration strategy</strong>, and potential collaboration
+        opportunities in LLM hallucination detection and uncertainty quantification.
+        For code/implementation questions, you may also reach out to the first authors at
+        <a href="mailto:sunqiyao18@nudt.edu.cn">sunqiyao18@nudt.edu.cn</a> or
+        <a href="mailto:lixingming@nudt.edu.cn">lixingming@nudt.edu.cn</a>.
       </p>
     </div>
   </div>
 </section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     VISITOR MAP
+═══════════════════════════════════════════════════════════ -->
+<div class="visitor-map-section">
+  <p class="visitor-map-label">Visitors Around the World</p>
+  <div class="clustrmap-container" style="width:360px;">
+    <script type="text/javascript" id="mapmyvisitors"
+      src="//mapmyvisitors.com/map.js?d=fdS-BYC0atlbZr1gw0Dp35bJHxIoL7VUIzriZTWBWsQ&cl=ffffff&w=360">
+    </script>
+    <noscript>
+      <a href="https://mapmyvisitors.com/web/1c3fx" title="Visit tracker">
+        <img src="https://mapmyvisitors.com/map.png?d=fdS-BYC0atlbZr1gw0Dp35bJHxIoL7VUIzriZTWBWsQ&cl=ffffff&w=360"
+             alt="Visitor map" style="width:360px;" />
+      </a>
+    </noscript>
+  </div>
+</div>
 
 <!-- ═══════════════════════════════════════════════════════════
      FOOTER

@@ -325,11 +325,11 @@ function buildTable(budget) {
     const [model, dataset, pTrue, sar, se, sesdlg, ours] = row;
 
     if (model !== prevModel) {
-      html += `<tr class="group-header"><td colspan="7">${model}</td></tr>`;
+      html += `<tr class="group-header"><td colspan="6">${model}</td></tr>`;
       prevModel = model;
     }
 
-    // find max across last 5 columns
+    // find max across all 5 value columns
     const vals = [pTrue, sar, se, sesdlg, ours];
     const maxVal = Math.max(...vals);
 
@@ -340,7 +340,6 @@ function buildTable(budget) {
     }
 
     html += `<tr>
-      <td class="model-cell" style="display:none">${model}</td>
       <td style="padding-left:1.5rem;color:var(--text-muted)">${dataset}</td>
       ${cell(pTrue, false)}
       ${cell(sar, false)}
