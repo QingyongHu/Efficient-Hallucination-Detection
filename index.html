@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Efficient Hallucination Detection | AAAI 2026 Oral</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Efficient Hallucination Detection: Adaptive Bayesian Estimation of Semantic Entropy with Guided Semantic Exploration. AAAI 2026 Oral Presentation." />
+  <meta name="keywords" content="hallucination detection, LLM, semantic entropy, Bayesian estimation, AAAI 2026" />
+  <meta name="author" content="Qiyao Sun, Xingming Li, Qingyong Hu" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Efficient Hallucination Detection | AAAI 2026 Oral" />
+  <meta property="og:description" content="Adaptive Bayesian Estimation of Semantic Entropy with Guided Semantic Exploration — 50% fewer samples, 12.6% AUROC gain." />
+  <meta property="og:image" content="static/images/figs/teaser.png" />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+  <!-- GLightbox -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="static/css/style.css" />
+
+  <!-- Structured Data (Google Scholar) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "name": "Efficient Hallucination Detection: Adaptive Bayesian Estimation of Semantic Entropy with Guided Semantic Exploration",
+    "author": [
+      {"@type": "Person", "name": "Qiyao Sun"},
+      {"@type": "Person", "name": "Xingming Li"},
+      {"@type": "Person", "name": "Xixiang He"},
+      {"@type": "Person", "name": "Ao Cheng"},
+      {"@type": "Person", "name": "Xuanyu Ji"},
+      {"@type": "Person", "name": "Hailun Lu"},
+      {"@type": "Person", "name": "Runke Huang"},
+      {"@type": "Person", "name": "Qingyong Hu"}
+    ],
+    "datePublished": "2026",
+    "publisher": {"@type": "Organization", "name": "AAAI"},
+    "abstract": "Large language models (LLMs) have achieved remarkable success in various natural language processing tasks, yet they remain prone to generating factually incorrect outputs—known as hallucinations."
+  }
+  </script>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MORE WORKS DROPDOWN (fixed top-right)
+═══════════════════════════════════════════════════════════ -->
+<div class="more-works-container">
+  <button class="more-works-btn" id="moreWorksBtn" aria-expanded="false">
+    <i class="fas fa-th-large"></i> More Works <i class="fas fa-chevron-down"></i>
+  </button>
+  <div class="more-works-dropdown" id="moreWorksDropdown" role="menu">
+    <div class="dropdown-header">Our Group's Research</div>
+
+    <a href="https://qingyonghu.github.io/ENC-Bench/" target="_blank" class="work-item" role="menuitem">
+      <span class="work-item-badge">CVPR</span>
+      <div class="work-item-info">
+        <strong>ENC-Bench</strong>
+        <span>Evaluating MLLMs on Electronic Navigational Charts</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/QingyongHu" target="_blank" class="work-item" role="menuitem">
+      <span class="work-item-badge">GitHub</span>
+      <div class="work-item-info">
+        <strong>More Projects</strong>
+        <span>Visit our GitHub for all publications</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="inner">
+    <div class="anim-in" style="animation-delay: 0.1s">
+      <div class="venue-badge">
+        <i class="fas fa-award"></i> AAAI 2026 &nbsp;·&nbsp; Oral Presentation
+      </div>
+    </div>
+
+    <h1 class="paper-title anim-in" style="animation-delay: 0.2s">
+      Efficient Hallucination Detection:<br>
+      Adaptive Bayesian Estimation of Semantic Entropy<br>
+      with Guided Semantic Exploration
+    </h1>
+
+    <p class="author-list anim-in" style="animation-delay: 0.3s">
+      <a href="#">Qiyao Sun</a><sup class="author-equal">*1</sup>,&nbsp;
+      <a href="#">Xingming Li</a><sup class="author-equal">*1</sup>,&nbsp;
+      <a href="#">Xixiang He</a><sup>1</sup>,&nbsp;
+      <a href="#">Ao Cheng</a><sup>1</sup>,&nbsp;
+      <a href="#">Xuanyu Ji</a><sup>1</sup>,&nbsp;
+      <a href="#">Hailun Lu</a><sup>2</sup>,&nbsp;
+      <a href="#">Runke Huang</a><sup>3</sup>,&nbsp;
+      <a href="#">Qingyong Hu</a><sup class="author-corr">†2</sup>
+    </p>
+    <p class="author-note anim-in" style="animation-delay: 0.35s">
+      <sup>*</sup> Equal contribution &nbsp;|&nbsp; <sup>†</sup> Corresponding author
+    </p>
+
+    <div class="affil-list anim-in" style="animation-delay: 0.4s">
+      <span class="affil-pill">
+        <i class="fas fa-university"></i> <sup>1</sup>&nbsp;National University of Defense Technology
+      </span>
+      <span class="affil-pill">
+        <i class="fas fa-chess-rook"></i> <sup>2</sup>&nbsp;Intelligent Game and Decision Lab, Beijing
+      </span>
+      <span class="affil-pill">
+        <i class="fas fa-graduation-cap"></i> <sup>3</sup>&nbsp;The Chinese University of Hong Kong, Shenzhen
+      </span>
+    </div>
+
+    <div class="button-row anim-in" style="animation-delay: 0.5s">
+      <a href="https://ojs.aaai.org/index.php/AAAI/article/view/40595/44556"
+         target="_blank" class="pub-btn pub-btn-primary">
+        <i class="fas fa-file-alt"></i> Paper (AAAI)
+      </a>
+      <a href="https://arxiv.org/abs/XXXX.XXXXX"
+         target="_blank" class="pub-btn pub-btn-outline">
+        <i class="fas fa-file-pdf"></i> arXiv
+      </a>
+      <a href="https://github.com/QingyongHu/Efficient-Hallucination-Detection"
+         target="_blank" class="pub-btn pub-btn-outline">
+        <i class="fab fa-github"></i> Code
+      </a>
+      <a href="#bibtex" class="pub-btn pub-btn-outline">
+        <i class="fas fa-quote-right"></i> BibTeX
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     TEASER
+═══════════════════════════════════════════════════════════ -->
+<section id="teaser">
+  <div class="inner">
+    <div class="teaser-img-wrap fade-target">
+      <img src="static/images/figs/teaser.png"
+           alt="Teaser: comparison of fixed sampling vs. adaptive Bayesian approach" />
+    </div>
+    <p class="teaser-caption fade-target">
+      <strong>Figure 1.</strong>
+      Comparison of fixed sampling <em>(a)</em> versus our adaptive Bayesian approach <em>(b)</em>.
+      Fixed sampling wastes computational resources on simple queries while failing to discover
+      semantic diversity in complex cases. Our method dynamically adjusts sampling based on
+      variance thresholds, enabling efficient and accurate hallucination detection.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ABSTRACT
+═══════════════════════════════════════════════════════════ -->
+<section id="abstract" class="page-section">
+  <div class="inner-narrow">
+    <div class="section-header">
+      <h2 class="section-title">Abstract</h2>
+    </div>
+    <div class="abstract-box fade-target">
+      Large language models (LLMs) have achieved remarkable success in various natural language
+      processing tasks, yet they remain prone to generating factually incorrect
+      outputs—known as <em>"hallucinations"</em>. While recent approaches have shown promise
+      for hallucination detection by repeatedly sampling from LLMs and quantifying the semantic
+      inconsistency among the generated responses, they rely on fixed sampling budgets that fail
+      to adapt to query complexity, resulting in computational inefficiency.
+      <br><br>
+      We propose an <strong>Adaptive Bayesian Estimation framework for Semantic Entropy with
+      Guided Semantic Exploration</strong>, which dynamically adjusts sampling requirements based
+      on observed uncertainty. Our approach employs a hierarchical Bayesian framework to model
+      the semantic distribution, enabling dynamic control of sampling iterations through
+      variance-based thresholds that terminate generation once sufficient certainty is achieved.
+      We also develop a perturbation-based importance sampling strategy to systematically explore
+      the semantic space.
+      <br><br>
+      Extensive experiments on four QA datasets demonstrate that our method achieves superior
+      hallucination detection performance with significant efficiency gains. In low-budget
+      scenarios, our approach requires about <strong>50% fewer samples</strong> to achieve
+      comparable detection performance to existing methods, while delivers an average
+      <strong>AUROC improvement of 12.6%</strong> under the same sampling budget.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     STATS BAR
+═══════════════════════════════════════════════════════════ -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item fade-target">
+      <div class="stat-number" data-target="50"><span>~</span>0<span>%</span></div>
+      <div class="stat-label">Fewer Samples Required</div>
+    </div>
+    <div class="stat-item fade-target">
+      <div class="stat-number" data-decimal="12.6">0<span>%</span></div>
+      <div class="stat-label">AUROC Improvement</div>
+    </div>
+    <div class="stat-item fade-target">
+      <div class="stat-number">23<span>/24</span></div>
+      <div class="stat-label">Settings Beat All Baselines</div>
+    </div>
+    <div class="stat-item fade-target">
+      <div class="stat-number">4</div>
+      <div class="stat-label">QA Benchmarks Evaluated</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     METHOD OVERVIEW
+═══════════════════════════════════════════════════════════ -->
+<section id="method" class="page-section">
+  <div class="inner">
+    <div class="section-header">
+      <h2 class="section-title">Method Overview</h2>
+      <p class="section-subtitle">
+        Adaptive Bayesian Estimation with Guided Semantic Exploration
+      </p>
+    </div>
+
+    <!-- Pipeline Diagram -->
+    <div class="pipeline fade-target">
+      <div class="pipeline-step">
+        <div class="step-icon"><i class="fas fa-question-circle"></i></div>
+        <div class="step-label">Input Query</div>
+      </div>
+      <div class="pipeline-arrow"><i class="fas fa-chevron-right"></i></div>
+
+      <div class="pipeline-step">
+        <div class="step-icon"><i class="fas fa-robot"></i></div>
+        <div class="step-label">LLM Sampling<br><small style="color:var(--text-muted);font-size:.7rem">Initial N₀ responses</small></div>
+      </div>
+      <div class="pipeline-arrow"><i class="fas fa-chevron-right"></i></div>
+
+      <div class="pipeline-step highlight">
+        <div class="step-icon"><i class="fas fa-chart-bar"></i></div>
+        <div class="step-label">Bayesian Update<br><small style="color:#5b8def;font-size:.7rem">Posterior on K, Var[h|D]</small></div>
+      </div>
+      <div class="pipeline-arrow"><i class="fas fa-chevron-right"></i></div>
+
+      <div class="pipeline-step decision">
+        <div class="step-icon"><i class="fas fa-balance-scale"></i></div>
+        <div class="step-label">Var[h|D] &lt; γ?</div>
+      </div>
+      <div class="pipeline-arrow"><i class="fas fa-chevron-right"></i></div>
+
+      <div class="pipeline-branch">
+        <div style="display:flex;align-items:center;gap:4px;margin-bottom:4px;">
+          <span style="font-size:.72rem;color:var(--text-muted)">No →</span>
+          <div class="pipeline-step" style="min-width:110px;background:#eff6ff;border-color:var(--teal);">
+            <div class="step-icon" style="background:linear-gradient(135deg,var(--teal),#0284c7)"><i class="fas fa-search"></i></div>
+            <div class="step-label">Guided Exploration<br><small style="color:#0369a1;font-size:.7rem">Perturb critical tokens</small></div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <span style="font-size:.72rem;color:var(--text-muted)">Yes →</span>
+          <div class="pipeline-step" style="min-width:110px;background:#f0fdf4;border-color:#22c55e;">
+            <div class="step-icon" style="background:linear-gradient(135deg,#16a34a,#15803d)"><i class="fas fa-check-circle"></i></div>
+            <div class="step-label">Semantic Entropy<br><small style="color:#166534;font-size:.7rem">Final estimate</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contributions -->
+    <div class="contributions-grid">
+      <div class="contrib-card fade-target">
+        <div class="contrib-num">1</div>
+        <h4>Hierarchical Bayesian Framework</h4>
+        <p>
+          Models the semantic distribution via a Dirichlet prior over semantic categories.
+          Marginalizes over the unknown number of meanings K to compute E[h|D] and Var[h|D]
+          with tighter posterior bounds through generation probability constraints.
+        </p>
+      </div>
+      <div class="contrib-card fade-target">
+        <div class="contrib-num">2</div>
+        <h4>Variance-Based Adaptive Sampling</h4>
+        <p>
+          Dynamically terminates sampling once posterior variance falls below threshold γ.
+          Simple queries converge quickly; complex queries receive additional exploration—
+          achieving ≈50% sample reduction in low-budget settings.
+        </p>
+      </div>
+      <div class="contrib-card fade-target">
+        <div class="contrib-num">3</div>
+        <h4>Guided Semantic Exploration</h4>
+        <p>
+          Identifies semantically critical tokens via importance weights and systematically
+          perturbs them to discover diverse interpretations. Importance sampling maintains
+          unbiased estimates while accelerating variance convergence.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     INTERACTIVE PERFORMANCE CHART
+═══════════════════════════════════════════════════════════ -->
+<section id="performance" class="page-section alt-bg">
+  <div class="inner">
+    <div class="section-header">
+      <h2 class="section-title">Performance vs. Sampling Budget</h2>
+      <p class="section-subtitle">
+        AUROC as a function of sampling budget N — Llama-3.1-8B
+      </p>
+    </div>
+
+    <div class="chart-controls" role="group" aria-label="Select dataset">
+      <button class="chart-tab active" data-dataset="triviaqa">TriviaQA</button>
+      <button class="chart-tab" data-dataset="coqa">CoQA</button>
+      <button class="chart-tab" data-dataset="truthfulqa">TruthfulQA</button>
+      <button class="chart-tab" data-dataset="simpleqa">SimpleQA</button>
+    </div>
+
+    <div class="chart-wrap fade-target">
+      <canvas id="auroc-chart" height="380"></canvas>
+    </div>
+    <p class="chart-note">
+      Our method (solid blue) consistently outperforms baselines at every sampling budget N=1–10.
+      At N=2, we achieve an average <strong>12.6% higher AUROC</strong> than the strongest baseline.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     BENCHMARK RESULTS TABLE
+═══════════════════════════════════════════════════════════ -->
+<section id="results" class="page-section">
+  <div class="inner-wide">
+    <div class="section-header">
+      <h2 class="section-title">Benchmark Results</h2>
+      <p class="section-subtitle">AUROC on four QA datasets across three LLMs (higher is better)</p>
+    </div>
+
+    <div class="table-controls" role="group" aria-label="Select sampling budget">
+      <button class="table-tab active" data-budget="2">N = 2 samples</button>
+      <button class="table-tab" data-budget="5">N = 5 samples</button>
+    </div>
+
+    <div class="results-table-wrap fade-target">
+      <table class="results-table" id="results-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Dataset</th>
+            <th>P(True)</th>
+            <th>SAR</th>
+            <th>SE</th>
+            <th>SE-SDLG</th>
+            <th class="ours-col">Ours ↑</th>
+          </tr>
+        </thead>
+        <tbody id="results-tbody">
+          <!-- populated by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <p class="chart-note" style="margin-top:1rem;">
+      Bold values indicate state-of-the-art. Our method achieves the highest AUROC in
+      <strong>23 out of 24</strong> experimental settings.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     AUTHORS
+═══════════════════════════════════════════════════════════ -->
+<section id="authors" class="page-section alt-bg">
+  <div class="inner-wide">
+    <div class="section-header">
+      <h2 class="section-title">Authors</h2>
+    </div>
+    <div class="authors-grid">
+
+      <div class="author-card fade-target">
+        <img class="author-photo" src="static/images/bio/Qiyao Sun.png" alt="Qiyao Sun" />
+        <div class="author-name">Qiyao Sun</div>
+        <div class="author-affil">NUDT</div>
+        <div class="author-tags">
+          <span class="tag-equal">Equal Contribution</span>
+        </div>
+      </div>
+
+      <div class="author-card fade-target">
+        <img class="author-photo" src="static/images/bio/Xingming Li.jpg" alt="Xingming Li" />
+        <div class="author-name">Xingming Li</div>
+        <div class="author-affil">NUDT</div>
+        <div class="author-tags">
+          <span class="tag-equal">Equal Contribution</span>
+        </div>
+      </div>
+
+      <div class="author-card fade-target">
+        <img class="author-photo" src="static/images/bio/Xixiang He.jpg" alt="Xixiang He" />
+        <div class="author-name">Xixiang He</div>
+        <div class="author-affil">NUDT</div>
+      </div>
+
+      <div class="author-card fade-target">
+        <img class="author-photo" src="static/images/bio/Ao Cheng.jpg" alt="Ao Cheng" />
+        <div class="author-name">Ao Cheng</div>
+        <div class="author-affil">NUDT</div>
+      </div>
+
+      <div class="author-card fade-target">
+        <img class="author-photo" src="static/images/bio/xuanyu Ji.jpg" alt="Xuanyu Ji" />
+        <div class="author-name">Xuanyu Ji</div>
+        <div class="author-affil">NUDT</div>
+      </div>
+
+      <div class="author-card fade-target">
+        <div class="author-photo-placeholder"><i class="fas fa-user"></i></div>
+        <div class="author-name">Hailun Lu</div>
+        <div class="author-affil">Intelligent Game &amp; Decision Lab</div>
+      </div>
+
+      <div class="author-card fade-target">
+        <img class="author-photo" src="static/images/bio/runke huang.png" alt="Runke Huang" />
+        <div class="author-name">Runke Huang</div>
+        <div class="author-affil">CUHK Shenzhen</div>
+      </div>
+
+      <div class="author-card fade-target">
+        <img class="author-photo" src="static/images/bio/Qingyong Hu.jpg" alt="Qingyong Hu" />
+        <div class="author-name">Qingyong Hu</div>
+        <div class="author-affil">Intelligent Game &amp; Decision Lab</div>
+        <div class="author-tags">
+          <span class="tag-corr">Corresponding</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FIGURES GALLERY
+═══════════════════════════════════════════════════════════ -->
+<section id="gallery" class="page-section">
+  <div class="inner-wide">
+    <div class="section-header">
+      <h2 class="section-title">Paper Figures</h2>
+      <p class="section-subtitle">Click any figure to enlarge</p>
+    </div>
+    <div class="figures-grid">
+
+      <a href="static/images/figs/teaser.png"
+         class="glightbox figure-card fade-target"
+         data-gallery="paper-figs"
+         data-description="Figure 1: Comparison of fixed sampling vs. adaptive Bayesian approach.">
+        <img src="static/images/figs/teaser.png"
+             alt="Teaser figure — fixed vs adaptive sampling" />
+        <div class="figure-caption">
+          <strong>Figure 1.</strong> Fixed sampling vs. adaptive Bayesian approach
+        </div>
+      </a>
+
+      <a href="static/images/figs/auroc_performance.png"
+         class="glightbox figure-card fade-target"
+         data-gallery="paper-figs"
+         data-description="Figure 2: AUROC performance comparison across varying sampling budgets N.">
+        <img src="static/images/figs/auroc_performance.png"
+             alt="AUROC performance comparison" />
+        <div class="figure-caption">
+          <strong>Figure 2.</strong> AUROC performance across sampling budgets (Llama-3.1-8B)
+        </div>
+      </a>
+
+      <a href="static/images/figs/sampling_distribution.png"
+         class="glightbox figure-card fade-target"
+         data-gallery="paper-figs"
+         data-description="Figure 3: Distribution of actual sampling counts under average budget N=5.">
+        <img src="static/images/figs/sampling_distribution.png"
+             alt="Distribution of actual sampling counts" />
+        <div class="figure-caption">
+          <strong>Figure 3.</strong> Distribution of adaptive sampling counts (avg budget N=5)
+        </div>
+      </a>
+
+      <a href="static/images/figs/table1_results.png"
+         class="glightbox figure-card fade-target"
+         data-gallery="paper-figs"
+         data-description="Table 1: Full AUROC results across all models and datasets.">
+        <img src="static/images/figs/table1_results.png"
+             alt="Table 1 — full experimental results" />
+        <div class="figure-caption">
+          <strong>Table 1.</strong> Full experimental results — all models and datasets
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     BIBTEX
+═══════════════════════════════════════════════════════════ -->
+<section id="bibtex" class="page-section alt-bg">
+  <div class="inner-narrow">
+    <div class="section-header">
+      <h2 class="section-title">BibTeX</h2>
+    </div>
+    <div class="bibtex-wrap">
+      <div class="bibtex-box" id="bibtex-content">
+<span class="bib-brace">@inproceedings{</span><span class="bib-key">sun2026efficienthallucination</span><span class="bib-brace">,</span>
+  <span class="bib-field">title</span>     <span class="bib-brace">=</span> <span class="bib-brace">{</span><span class="bib-value">Efficient Hallucination Detection: Adaptive {Bayesian} Estimation</span>
+               <span class="bib-value">of Semantic Entropy with Guided Semantic Exploration</span><span class="bib-brace">},</span>
+  <span class="bib-field">author</span>    <span class="bib-brace">=</span> <span class="bib-brace">{</span><span class="bib-value">Sun, Qiyao and Li, Xingming and He, Xixiang and Cheng, Ao and</span>
+               <span class="bib-value">Ji, Xuanyu and Lu, Hailun and Huang, Runke and Hu, Qingyong</span><span class="bib-brace">},</span>
+  <span class="bib-field">booktitle</span> <span class="bib-brace">=</span> <span class="bib-brace">{</span><span class="bib-value">Proceedings of the AAAI Conference on Artificial Intelligence</span><span class="bib-brace">},</span>
+  <span class="bib-field">year</span>      <span class="bib-brace">=</span> <span class="bib-brace">{</span><span class="bib-value">2026</span><span class="bib-brace">},</span>
+  <span class="bib-field">note</span>      <span class="bib-brace">=</span> <span class="bib-brace">{</span><span class="bib-value">Oral Presentation</span><span class="bib-brace">}</span>
+<span class="bib-brace">}</span>
+      </div>
+      <button class="copy-btn" id="copy-bibtex">
+        <i class="fas fa-copy"></i> Copy
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════════════════════════ -->
+<section id="contact" class="page-section">
+  <div class="inner-narrow">
+    <div class="section-header">
+      <h2 class="section-title">Contact</h2>
+    </div>
+    <div class="contact-box fade-target">
+      <p>
+        For questions about the paper, code, or dataset, feel free to reach out.
+        We welcome collaboration and feedback.
+      </p>
+      <a href="mailto:huqingyong15@outlook.com" class="contact-email">
+        <i class="fas fa-envelope"></i>
+        huqingyong15@outlook.com
+      </a>
+      <p style="margin-top:1.5rem; font-size:0.85rem; color:var(--text-muted);">
+        Primary contact: Qingyong Hu (corresponding author)<br>
+        For code/implementation questions: {sunqiyao18, lixingming}@nudt.edu.cn
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════════ -->
+<footer>
+  <p>
+    This work was accepted at <strong style="color:rgba(255,255,255,.8)">AAAI 2026</strong> as an Oral Presentation.
+    <a href="https://ojs.aaai.org/index.php/AAAI/article/view/40595/44556" target="_blank">Read the paper →</a>
+  </p>
+  <p style="margin-top:0.5rem;">
+    Website template inspired by
+    <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>.
+    Licensed under
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.
+  </p>
+</footer>
+
+<!-- Scroll to top -->
+<button id="scroll-top" aria-label="Scroll to top" title="Back to top">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+<script src="static/js/index.js"></script>
+
+</body>
+</html>
