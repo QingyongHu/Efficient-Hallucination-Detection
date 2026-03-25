@@ -629,7 +629,7 @@ a:hover { color: var(--blue-hover); }
   border-radius: var(--radius);
   padding: 1.5rem;
   box-shadow: var(--shadow-sm);
-  max-width: 860px;
+  max-width: 1000px;
   margin: 0 auto;
 }
 .chart-note {

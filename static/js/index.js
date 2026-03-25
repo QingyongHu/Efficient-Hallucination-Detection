@@ -205,6 +205,7 @@ function buildChart(dataset) {
     options: {
       responsive: true,
       maintainAspectRatio: true,
+      aspectRatio: 2.5,
       interaction: { mode: 'index', intersect: false },
       plugins: {
         legend: {
